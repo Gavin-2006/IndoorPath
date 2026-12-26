@@ -1,0 +1,21 @@
+name: indoorpath-local
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: indoorpath_dev
+      MYSQL_USER: indoorpath_dev
+      MYSQL_PASSWORD: ${INDOORPATH_LOCAL_DB_PASSWORD:?请配置本地数据库密码}
+      MYSQL_ROOT_PASSWORD: ${INDOORPATH_LOCAL_ROOT_PASSWORD:?请配置本地数据库管理员密码}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:26123:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--host=127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  mysql-data: {}

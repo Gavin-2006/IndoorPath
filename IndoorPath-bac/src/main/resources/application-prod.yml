@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${INDOORPATH_DB_URL}
+    username: ${INDOORPATH_DB_USERNAME}
+    password: ${INDOORPATH_DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        connectionTimeZone: UTC
+        forceConnectionTimeZoneToSession: true
+        connectTimeout: 3000
+        socketTimeout: 10000
+
+indoorpath:
+  security:
+    issuer: ${INDOORPATH_JWT_ISSUER}
+    public-key: ${INDOORPATH_JWT_PUBLIC_KEY}
+    allowed-origins: ${INDOORPATH_ALLOWED_ORIGINS:}
+  admin:
+    setup-code: ${INDOORPATH_ADMIN_SETUP:}

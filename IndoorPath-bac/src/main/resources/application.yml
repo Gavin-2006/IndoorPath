@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: indoorpath-api
+  profiles:
+    default: local
+  main:
+    banner-mode: console
+  data:
+    redis:
+      connect-timeout: 1500ms
+      timeout: 1500ms
+      repositories:
+        enabled: false
+  datasource:
+    embedded-database-connection: none
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 1
+      connection-timeout: 3000
+      validation-timeout: 1500
+  jdbc:
+    template:
+      query-timeout: 5s
+  sql:
+    init:
+      mode: never
+  jackson:
+    time-zone: UTC
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-trailing-tokens: true
+  mvc:
+    log-request-details: false
+  servlet:
+    multipart:
+      enabled: false
+  web:
+    error:
+      include-message: never
+      include-binding-errors: never
+      include-stacktrace: never
+      include-exception: false
+      include-path: never
+      whitelabel:
+        enabled: false
+
+server:
+  address: 127.0.0.1
+  port: 26122
+  shutdown: graceful
+  tomcat:
+    accesslog:
+      enabled: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+    disable-swagger-default-url: true
+    validator-url: ""
+  paths-to-match: /api/indoorpath/**
+
+indoorpath:
+  security:
+    audience: indoorpath-api
+    allowed-origins: []
