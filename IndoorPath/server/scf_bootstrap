@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export INDOORPATH_ASSISTANT_CLOUDBASE=1
+exec /var/lang/node24/bin/node server/index.js

@@ -1,0 +1,12 @@
+node_modules/
+.agents/skills/oil-ui/
+.agents/skills/humanizer/
+dist/
+unpackage/
+package-lock.json
+docs/reference/
+docs/交付物/
+work/
+楼层资料/**/*.MOV
+*.zip
+vite.config.js.timestamp-*.mjs

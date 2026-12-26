@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>知楼 · 情景原型画板</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e9ede3;
+        color: #243d32;
+        font:
+          14px -apple-system,
+          BlinkMacSystemFont,
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+      }
+      header {
+        max-width: 1320px;
+        margin: auto;
+        padding: 48px 36px 32px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      h1 {
+        margin: 10px 0 12px;
+        font-size: 38px;
+        letter-spacing: -1px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0;
+        color: #74826d;
+        line-height: 1.8;
+      }
+      .kicker {
+        color: #67815d;
+        letter-spacing: 4px;
+        font-size: 11px;
+      }
+      .build {
+        padding: 8px 14px;
+        border: 1px solid #cad6bf;
+        border-radius: 20px;
+        white-space: nowrap;
+        color: #648157;
+        font-size: 12px;
+      }
+      .toolbar {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 36px 28px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .toolbar button {
+        border: 1px solid #d2dcc9;
+        background: #f5f7ef;
+        color: #657b59;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .toolbar button[aria-pressed="true"] {
+        background: #315f44;
+        color: white;
+        border-color: #315f44;
+      }
+      .board {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0 36px 48px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 44px 28px;
+      }
+      .screen-title {
+        font-size: 13px;
+        margin: 0 0 12px;
+        color: #677e5c;
+        display: flex;
+        justify-content: space-between;
+      }
+      .screen-title b {
+        font-weight: 500;
+        color: #2d4d36;
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 26px;
+        box-shadow: 0 10px 35px #32492b0c;
+        cursor: pointer;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        line-height: 1.8;
+        font-size: 12px;
+        color: #77846c;
+        margin: 14px 4px 0;
+      }
+      footer {
+        padding: 24px 36px 40px;
+        max-width: 1320px;
+        margin: auto;
+        color: #7a8871;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .viewer {
+        position: fixed;
+        inset: 0;
+        background: #22352cd9;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .viewer[hidden] {
+        display: none;
+      }
+      .viewer canvas {
+        width: auto;
+        max-height: 94vh;
+        max-width: 94vw;
+        aspect-ratio: 390/844;
+        box-shadow: none;
+      }
+      .close {
+        position: absolute;
+        right: 24px;
+        top: 20px;
+        background: #f5f7ef;
+        border: 0;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+        cursor: pointer;
+      }
+      .viewer-note {
+        position: absolute;
+        bottom: 20px;
+        right: 24px;
+        color: #eef2e8;
+        max-width: 200px;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      @media (max-width: 900px) {
+        .board {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        h1 {
+          font-size: 30px;
+        }
+        .viewer-note {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        header {
+          padding: 28px 20px;
+          align-items: start;
+        }
+        .board {
+          padding: 0 20px 32px;
+          grid-template-columns: 1fr;
+        }
+        .toolbar {
+          padding: 0 20px 24px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        .build {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="kicker">INDOOR PATH / SCENARIO DESIGN</div>
+        <h1>把下一步，变得清楚。</h1>
+        <p>知楼 · 双理楼情景原型。点任意画面放大，点击主按钮沿流程查看。</p>
+      </div>
+      <span class="build">390 × 844 · Canvas 画板</span>
+    </header>
+    <nav class="toolbar" aria-label="页面分组">
+      <button data-filter="all" aria-pressed="true">全部画面</button
+      ><button data-filter="browse" aria-pressed="false">发现与出发</button
+      ><button data-filter="route" aria-pressed="false">路线与换层</button
+      ><button data-filter="finish" aria-pressed="false">确认与完成</button
+      ><button data-filter="error" aria-pressed="false">异常与说明</button
+      ><button id="exportScreens">导出 PNG 画面</button>
+    </nav>
+    <main class="board" id="board"></main>
+    <footer>
+      设计稿读取当前项目的一、二楼房间与路线数据。全楼 8 层，目前只开放
+      1–2F。东端楼梯全楼禁用，中部直楼梯一二楼连接禁用，模型保留。每一步与到达均由用户确认，不表示自动定位；地图比例未实测，不提供虚构距离和耗时。
+    </footer>
+    <div
+      class="viewer"
+      id="viewer"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="放大查看情景原型"
+    >
+      <button class="close" aria-label="关闭放大画面">×</button
+      ><canvas id="focusCanvas" width="780" height="1688"></canvas>
+      <div class="viewer-note">
+        点击底部主按钮前进；点击上方返回键回到前一画面。<br />这是设计稿，正式功能见本地小程序。
+      </div>
+    </div>
+    <script src="./data.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

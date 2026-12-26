@@ -1,0 +1,48 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/login",
+      "style": { "navigationStyle": "custom", "navigationBarTitleText": "知楼" }
+    },
+    {
+      "path": "pages/index/index",
+      "style": { "navigationStyle": "custom", "disableScroll": true }
+    },
+    {
+      "path": "pages/search/search",
+      "style": { "navigationBarTitleText": "找房间", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/location/location",
+      "style": {
+        "navigationBarTitleText": "当前位置",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/profile",
+      "style": { "navigationBarTitleText": "我的", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/building/building",
+      "style": { "navigationBarTitleText": "楼层介绍" }
+    },
+    {
+      "path": "pages/room/room",
+      "style": { "navigationBarTitleText": "地点详情" }
+    },
+    {
+      "path": "pages/navigation/navigation",
+      "style": { "navigationBarTitleText": "路线预览" }
+    },
+    {
+      "path": "pages/arrival/arrival",
+      "style": { "navigationBarTitleText": "已到达" }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#ffffff"
+  }
+}
